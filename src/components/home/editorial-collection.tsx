@@ -11,7 +11,7 @@ export function EditorialCollection() {
         <Reveal className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:order-2">
           <Image
             src={HERO_IMAGES.editorial}
-            alt="ARKIVE Field Edit — outerwear layered for cold weather"
+            alt="ARKIVE Field Edit, outerwear layered for cold weather"
             fill
             sizes="(min-width: 1024px) 45vw, 100vw"
             className="object-cover"
@@ -25,14 +25,14 @@ export function EditorialCollection() {
             Outerwear built for the in-between seasons.
           </h2>
           <p className="mt-4 max-w-md text-base text-muted-foreground">
-            Waxed cotton, brushed wool, and technical shells — layered pieces designed to move
-            from the morning commute to a weekend outdoors without missing a beat.
+            Waxed cotton, brushed wool, and technical shells, layered for the morning commute and
+            built to hold up outdoors.
           </p>
           <Link
-            href="/categories/apparel"
+            href="/the-field-edit"
             className="mt-7 inline-flex items-center gap-2 border-b border-foreground pb-1 text-sm font-medium text-foreground"
           >
-            Shop the Field Edit
+            Explore the Edit
             <ArrowRight className="size-4" />
           </Link>
         </Reveal>
