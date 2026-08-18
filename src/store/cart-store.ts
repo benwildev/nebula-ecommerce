@@ -1,0 +1,112 @@
+"use client";
+
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import type { Product, ProductVariant } from "@/lib/types";
+
+export interface CartLine {
+  lineId: string;
+  productId: string;
+  slug: string;
+  name: string;
+  brand: string;
+  image: string;
+  price: number;
+  variantId: string;
+  variantLabel?: string;
+  quantity: number;
+  savedForLater?: boolean;
+}
+
+interface CartState {
+  lines: CartLine[];
+  isOpen: boolean;
+  lastAdded?: string;
+  open: () => void;
+  close: () => void;
+  toggle: () => void;
+  addItem: (product: Product, variant: ProductVariant, quantity?: number) => void;
+  removeItem: (lineId: string) => void;
+  updateQuantity: (lineId: string, quantity: number) => void;
+  saveForLater: (lineId: string) => void;
+  moveToCart: (lineId: string) => void;
+  clear: () => void;
+}
+
+export const useCartStore = create<CartState>()(
+  persist(
+    (set, get) => ({
+      lines: [],
+      isOpen: false,
+      lastAdded: undefined,
+      open: () => set({ isOpen: true }),
+      close: () => set({ isOpen: false }),
+      toggle: () => set((s) => ({ isOpen: !s.isOpen })),
+      addItem: (product, variant, quantity = 1) => {
+        const lineId = `${product.id}-${variant.id}`;
+        const existing = get().lines.find((l) => l.lineId === lineId);
+        if (existing) {
+          set({
+            lines: get().lines.map((l) =>
+              l.lineId === lineId ? { ...l, quantity: l.quantity + quantity } : l
+            ),
+            lastAdded: lineId,
+          });
+          return;
+        }
+        const variantLabel = [variant.color, variant.size].filter(Boolean).join(" / ");
+        set({
+          lines: [
+            ...get().lines,
+            {
+              lineId,
+              productId: product.id,
+              slug: product.slug,
+              name: product.name,
+              brand: product.brand,
+              image: product.images[0]?.url ?? "",
+              price: product.price + (variant.priceDelta ?? 0),
+              variantId: variant.id,
+              variantLabel: variantLabel || undefined,
+              quantity,
+            },
+          ],
+          lastAdded: lineId,
+        });
+      },
+      removeItem: (lineId) => set({ lines: get().lines.filter((l) => l.lineId !== lineId) }),
+      updateQuantity: (lineId, quantity) =>
+        set({
+          lines: get().lines.map((l) =>
+            l.lineId === lineId ? { ...l, quantity: Math.max(1, quantity) } : l
+          ),
+        }),
+      saveForLater: (lineId) =>
+        set({
+          lines: get().lines.map((l) =>
+            l.lineId === lineId ? { ...l, savedForLater: true } : l
+          ),
+        }),
+      moveToCart: (lineId) =>
+        set({
+          lines: get().lines.map((l) =>
+            l.lineId === lineId ? { ...l, savedForLater: false } : l
+          ),
+        }),
+      clear: () => set({ lines: [] }),
+    }),
+    { name: "arkive-cart" }
+  )
+);
+
+export const useCartCount = () =>
+  useCartStore((s) =>
+    s.lines.filter((l) => !l.savedForLater).reduce((sum, l) => sum + l.quantity, 0)
+  );
+
+export const useCartSubtotal = () =>
+  useCartStore((s) =>
+    s.lines
+      .filter((l) => !l.savedForLater)
+      .reduce((sum, l) => sum + l.price * l.quantity, 0)
+  );
