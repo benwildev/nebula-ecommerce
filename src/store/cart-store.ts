@@ -18,10 +18,17 @@ export interface CartLine {
   savedForLater?: boolean;
 }
 
+export interface AppliedDiscount {
+  code: string;
+  type: string;
+  value: number;
+}
+
 interface CartState {
   lines: CartLine[];
   isOpen: boolean;
   lastAdded?: string;
+  appliedDiscount: AppliedDiscount | null;
   open: () => void;
   close: () => void;
   toggle: () => void;
@@ -30,6 +37,8 @@ interface CartState {
   updateQuantity: (lineId: string, quantity: number) => void;
   saveForLater: (lineId: string) => void;
   moveToCart: (lineId: string) => void;
+  applyDiscount: (discount: AppliedDiscount) => void;
+  removeDiscount: () => void;
   clear: () => void;
 }
 
@@ -39,6 +48,7 @@ export const useCartStore = create<CartState>()(
       lines: [],
       isOpen: false,
       lastAdded: undefined,
+      appliedDiscount: null,
       open: () => set({ isOpen: true }),
       close: () => set({ isOpen: false }),
       toggle: () => set((s) => ({ isOpen: !s.isOpen })),
@@ -93,7 +103,9 @@ export const useCartStore = create<CartState>()(
             l.lineId === lineId ? { ...l, savedForLater: false } : l
           ),
         }),
-      clear: () => set({ lines: [] }),
+      applyDiscount: (discount) => set({ appliedDiscount: discount }),
+      removeDiscount: () => set({ appliedDiscount: null }),
+      clear: () => set({ lines: [], appliedDiscount: null }),
     }),
     { name: "arkive-cart" }
   )
