@@ -1,49 +1,65 @@
-# Next.js + Tailwind CSS + Shadcn UI Starter Template
+# ARKIVE — Premium E-Commerce Template
 
-This is a pre-configured starter template designed to save time when starting new Next.js projects. It comes with Tailwind CSS and Shadcn UI already set up and ready to use.
+A production-quality, portfolio-grade e-commerce frontend for a considered
+apparel, footwear, and lifestyle-goods brand. Built as a complete storefront,
+checkout flow, customer account dashboard, and merchant admin console —
+fully interactive, backed by a realistic mock data layer, with no backend
+required.
 
-## 🚀 Features
+## Stack
 
-- **[Next.js](https://nextjs.org/)** (App Router)
-- **[Tailwind CSS](https://tailwindcss.com/)** for styling
-- **[Shadcn UI](https://ui.shadcn.com/)** for customizable components
-- **TypeScript** configured
-- **ESLint** ready
+- **Next.js 16** (App Router, Turbopack)
+- **TypeScript** (strict mode)
+- **Tailwind CSS v4**
+- **shadcn/ui** on **Base UI** primitives
+- **Motion** (Framer Motion successor) for animation
+- **Zustand** for client state (cart, wishlist, auth, admin data), persisted to `localStorage`
+- **React Hook Form + Zod** for form validation
+- **TanStack Query** for async data patterns
+- **Recharts** for admin analytics
+- **Sonner** for toast notifications
 
-## 🛠️ Getting Started
+## What's included
 
-### 1. Clone or Copy the Template
-Simply copy this folder to start a new project without having to re-install and re-configure everything from scratch.
+- **Storefront** — home, shop with filters/sort/pagination, category pages, live search overlay, product detail with variant selection and reviews
+- **Commerce** — cart drawer + full cart page, coupon codes, free-shipping progress, a 4-step checkout (information → shipping → payment → review), order confirmation
+- **Auth** — login, register, forgot/reset password, email verification (mocked)
+- **Account dashboard** — overview, orders + order detail with a timeline, addresses, payment methods, profile, settings
+- **Admin console** — overview + analytics with charts, product management (create/edit/duplicate/delete), categories, orders (status updates, refunds, print), customers, inventory, discounts, reviews moderation, settings
+- **Mock data** — 32 products across 8 categories, 20 customers, 25 orders, 15 reviews, 6 discount codes, all deterministically generated so the UI is stable across reloads
 
-### 2. Install Dependencies
-If you haven't already or if you just copied the folder to a new location, make sure to install the dependencies:
+## Getting Started
 
 ```bash
 npm install
-```
-
-### 3. Run the Development Server
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## 🧱 Adding Shadcn Components
+Sign in on `/login` with any email/password — authentication is mocked and
+always succeeds, seeding the session from the first demo customer so the
+account dashboard has real data to show.
 
-You can easily add new components using the Shadcn CLI:
+## Architecture
+
+```
+src/
+├── app/            # routes, grouped by (site) / (auth) / (checkout) / admin
+├── components/      # ui primitives, and feature folders (product, cart, checkout, account, admin, home, layout)
+├── hooks/           # use-product-filters, use-variant-selection, use-hydrated
+├── lib/             # mock data, types, schemas, formatting, pricing
+└── store/           # zustand stores (cart, wishlist, auth, orders, profile, admin-*)
+```
+
+The mock data lives entirely under `src/lib/data`, decoupled from the UI, so
+swapping in a real backend later means replacing that layer without
+touching components.
+
+## Scripts
 
 ```bash
-npx shadcn@latest add [component-name]
+npm run dev     # start the dev server
+npm run build   # production build (type-checks the whole app)
+npm run lint    # ESLint
 ```
-For example, to add a card component:
-```bash
-npx shadcn@latest add card
-```
-
-## 📚 Learn More
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-- [Shadcn UI Documentation](https://ui.shadcn.com/docs)
