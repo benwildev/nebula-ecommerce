@@ -30,6 +30,7 @@ export function SearchOverlay() {
 
   useEffect(() => {
     if (isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the input each time the overlay opens
       setQuery("");
       setDebounced("");
       const id = setTimeout(() => inputRef.current?.focus(), 150);
@@ -39,6 +40,7 @@ export function SearchOverlay() {
 
   useEffect(() => {
     if (!query) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clears debounced results when the query is emptied
       setDebounced("");
       setIsSearching(false);
       return;

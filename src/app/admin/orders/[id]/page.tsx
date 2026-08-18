@@ -1,11 +1,12 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Printer } from "lucide-react";
 import { toast } from "sonner";
 import { useAdminOrdersStore } from "@/store/admin-orders-store";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { OrderStatusBadge } from "@/components/common/status-badge";
 import { OrderTimeline } from "@/components/account/order-timeline";
 import { OrderSummary } from "@/components/cart/order-summary";
@@ -34,12 +35,10 @@ import type { OrderStatus } from "@/lib/types";
 
 export default function AdminOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useHydrated();
   const order = useAdminOrdersStore((s) => s.getById(id));
   const updateStatus = useAdminOrdersStore((s) => s.updateStatus);
   const [confirmAction, setConfirmAction] = useState<"cancel" | "refund" | null>(null);
-
-  useEffect(() => setHydrated(true), []);
 
   if (!hydrated) return null;
 

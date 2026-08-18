@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/store/cart-store";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { CartItem } from "@/components/cart/cart-item";
 import { CouponInput } from "@/components/cart/coupon-input";
 import { FreeShippingProgress } from "@/components/cart/free-shipping-progress";
@@ -14,13 +14,11 @@ import { Separator } from "@/components/ui/separator";
 import { computeOrderTotals } from "@/lib/pricing";
 
 export function CartView() {
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useHydrated();
   const lines = useCartStore((s) => s.lines);
   const appliedDiscount = useCartStore((s) => s.appliedDiscount);
   const applyDiscount = useCartStore((s) => s.applyDiscount);
   const removeDiscount = useCartStore((s) => s.removeDiscount);
-
-  useEffect(() => setHydrated(true), []);
 
   const activeLines = lines.filter((l) => !l.savedForLater);
   const savedLines = lines.filter((l) => l.savedForLater);

@@ -1,21 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Check, Package } from "lucide-react";
 import { useOrderStore } from "@/store/order-store";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { OrderSummary } from "@/components/cart/order-summary";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/common/empty-state";
 import { formatPrice, estimateDeliveryRange } from "@/lib/format";
 
 export function OrderConfirmation() {
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useHydrated();
   const order = useOrderStore((s) => s.lastOrder);
-
-  useEffect(() => setHydrated(true), []);
 
   if (!hydrated) return <div className="container-page py-20" />;
 

@@ -32,7 +32,7 @@ export default function AdminOverviewPage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">Overview</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Your store's performance at a glance.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your store&apos;s performance at a glance.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">

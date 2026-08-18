@@ -29,7 +29,7 @@ export function OrdersChart({ data }: { data: { label: string; orders: number }[
             fontSize: 13,
           }}
           labelStyle={{ color: "var(--color-foreground)", fontWeight: 600 }}
-          formatter={(value: number) => [value, "Orders"]}
+          formatter={(value) => [String(value), "Orders"]}
         />
         <Bar dataKey="orders" fill="var(--color-primary)" radius={[6, 6, 0, 0]} maxBarSize={40} />
       </BarChart>

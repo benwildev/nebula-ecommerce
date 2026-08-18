@@ -52,7 +52,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Providers>
-          <TooltipProvider delayDuration={150}>
+          <TooltipProvider delay={150}>
             {children}
             <Toaster position="bottom-right" />
           </TooltipProvider>

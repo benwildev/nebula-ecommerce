@@ -7,7 +7,7 @@ import { ZoomIn } from "lucide-react";
 import type { ProductImage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export function ProductGallery({ images, name }: { images: ProductImage[]; name: string }) {
+export function ProductGallery({ images }: { images: ProductImage[] }) {
   const [active, setActive] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
   const [origin, setOrigin] = useState("50% 50%");

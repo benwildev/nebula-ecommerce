@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LockKeyhole } from "lucide-react";
 import { useAuthStore } from "@/store/auth-store";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { Button } from "@/components/ui/button";
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useHydrated();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const pathname = usePathname();
-
-  useEffect(() => setHydrated(true), []);
 
   if (!hydrated) return null;
 

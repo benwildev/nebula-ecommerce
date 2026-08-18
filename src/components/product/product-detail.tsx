@@ -71,7 +71,7 @@ export function ProductDetail({
       </nav>
 
       <div className="grid gap-10 pb-16 lg:grid-cols-2 lg:gap-14">
-        <ProductGallery images={product.images} name={product.name} />
+        <ProductGallery images={product.images} />
 
         <div>
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -148,7 +148,7 @@ export function ProductDetail({
             </div>
           </div>
 
-          <Accordion type="multiple" defaultValue={["description"]} className="mt-8">
+          <Accordion multiple defaultValue={["description"]} className="mt-8">
             <AccordionItem value="description">
               <AccordionTrigger className="text-sm font-medium">Description</AccordionTrigger>
               <AccordionContent className="space-y-3 text-sm text-muted-foreground">

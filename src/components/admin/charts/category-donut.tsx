@@ -31,7 +31,7 @@ export function CategoryDonut({ data }: { data: { name: string; value: number }[
               borderRadius: 10,
               fontSize: 13,
             }}
-            formatter={(value: number, name: string) => [formatPrice(value), name]}
+            formatter={(value, name) => [formatPrice(Number(value)), String(name)]}
           />
         </PieChart>
       </ResponsiveContainer>

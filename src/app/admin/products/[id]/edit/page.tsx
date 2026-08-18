@@ -1,17 +1,16 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { use } from "react";
 import { useAdminProductsStore } from "@/store/admin-products-store";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { ProductForm } from "@/components/admin/product-form";
 import { EmptyState } from "@/components/common/empty-state";
 import { PackageX } from "lucide-react";
 
 export default function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useHydrated();
   const product = useAdminProductsStore((s) => s.getById(id));
-
-  useEffect(() => setHydrated(true), []);
 
   if (!hydrated) return null;
 

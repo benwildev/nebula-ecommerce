@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -84,7 +83,7 @@ export function CheckoutFlow() {
   async function goNext() {
     const fields = STEP_FIELDS[step as keyof typeof STEP_FIELDS];
     if (fields) {
-      const valid = await trigger(fields as (keyof CheckoutFormValues)[]);
+      const valid = await trigger([...fields] as (keyof CheckoutFormValues)[]);
       if (!valid) return;
     }
     const idx = STEP_ORDER.indexOf(step);
@@ -253,7 +252,7 @@ export function CheckoutFlow() {
                     <Label htmlFor="country">Country</Label>
                     <Select
                       value={watch("country")}
-                      onValueChange={(v) => setValue("country", v, { shouldValidate: true })}
+                      onValueChange={(v) => v && setValue("country", v, { shouldValidate: true })}
                     >
                       <SelectTrigger id="country" className="w-full">
                         <SelectValue />
@@ -300,7 +299,7 @@ export function CheckoutFlow() {
               )}
 
               {step === "review" && (
-                <ReviewStep values={getValues()} lines={activeLines} shippingCost={shippingCost} />
+                <ReviewStep values={getValues()} shippingCost={shippingCost} />
               )}
             </motion.div>
           </AnimatePresence>
@@ -394,11 +393,9 @@ function ShippingOption({
 
 function ReviewStep({
   values,
-  lines,
   shippingCost,
 }: {
   values: CheckoutFormValues;
-  lines: ReturnType<typeof useCartStore.getState>["lines"];
   shippingCost: number;
 }) {
   return (

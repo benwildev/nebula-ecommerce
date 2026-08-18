@@ -210,7 +210,7 @@ export function ProductForm({ product }: { product?: Product }) {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="categoryId">Category</Label>
-              <Select value={watch("categoryId")} onValueChange={(v) => setValue("categoryId", v, { shouldDirty: true })}>
+              <Select value={watch("categoryId")} onValueChange={(v) => v && setValue("categoryId", v, { shouldDirty: true })}>
                 <SelectTrigger id="categoryId" className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {categories.map((c) => (

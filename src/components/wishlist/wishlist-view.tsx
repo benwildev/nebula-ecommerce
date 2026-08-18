@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { Heart } from "lucide-react";
 import { useWishlistStore } from "@/store/wishlist-store";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { products } from "@/lib/data/products";
 import { ProductGrid } from "@/components/product/product-grid";
 import { EmptyState } from "@/components/common/empty-state";
@@ -10,9 +10,7 @@ import { ProductGridSkeleton } from "@/components/common/skeletons";
 
 export function WishlistView() {
   const productIds = useWishlistStore((s) => s.productIds);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => setHydrated(true), []);
+  const hydrated = useHydrated();
 
   const items = products.filter((p) => productIds.includes(p.id));
 

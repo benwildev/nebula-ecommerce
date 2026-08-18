@@ -100,7 +100,7 @@ export default function AdminProductsPage() {
             className="pl-9"
           />
         </div>
-        <Select value={category} onValueChange={(v) => { setCategory(v); setPage(1); }}>
+        <Select value={category} onValueChange={(v) => { setCategory(v ?? "all"); setPage(1); }}>
           <SelectTrigger className="w-44"><SelectValue placeholder="Category" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Categories</SelectItem>
@@ -109,7 +109,7 @@ export default function AdminProductsPage() {
             ))}
           </SelectContent>
         </Select>
-        <Select value={status} onValueChange={(v) => { setStatus(v); setPage(1); }}>
+        <Select value={status} onValueChange={(v) => { setStatus(v ?? "all"); setPage(1); }}>
           <SelectTrigger className="w-36"><SelectValue placeholder="Status" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Status</SelectItem>

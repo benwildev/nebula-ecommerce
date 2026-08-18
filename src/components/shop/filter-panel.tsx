@@ -59,7 +59,7 @@ export function FilterPanel({
         )}
       </div>
 
-      <Accordion type="multiple" defaultValue={["category", "price"]}>
+      <Accordion multiple defaultValue={["category", "price"]}>
         <AccordionItem value="category">
           <AccordionTrigger className="text-sm font-medium">Category</AccordionTrigger>
           <AccordionContent>

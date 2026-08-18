@@ -44,7 +44,7 @@ export function RevenueChart({ data }: { data: { label: string; revenue: number 
             fontSize: 13,
           }}
           labelStyle={{ color: "var(--color-foreground)", fontWeight: 600 }}
-          formatter={(value: number) => [formatPrice(value), "Revenue"]}
+          formatter={(value) => [formatPrice(Number(value)), "Revenue"]}
         />
         <Area
           type="monotone"
