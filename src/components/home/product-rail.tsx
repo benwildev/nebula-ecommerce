@@ -14,7 +14,7 @@ export function ProductRail({
   href,
   products,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   href: string;

@@ -18,11 +18,8 @@ export function EditorialCollection() {
           />
         </Reveal>
         <Reveal delay={0.1} className="lg:order-1">
-          <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-            The Field Edit
-          </p>
-          <h2 className="mt-4 font-heading text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            Outerwear built for the in-between seasons.
+          <h2 className="font-heading text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            The Field Edit: outerwear built for the in-between seasons.
           </h2>
           <p className="mt-4 max-w-md text-base text-muted-foreground">
             Waxed cotton, brushed wool, and technical shells, layered for the morning commute and

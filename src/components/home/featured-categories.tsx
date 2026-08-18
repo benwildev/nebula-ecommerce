@@ -11,7 +11,6 @@ export function FeaturedCategories() {
     <section className="container-page py-16 sm:py-24">
       <Reveal>
         <SectionHeading
-          eyebrow="Shop by Category"
           title="Find your next essential"
           description="Six edits, each built around a single idea: things worth keeping."
           href="/categories"

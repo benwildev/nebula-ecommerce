@@ -4,7 +4,7 @@ const items = [
   {
     icon: Truck,
     title: "Free Shipping",
-    description: "On all orders over $100, delivered in 4–7 business days.",
+    description: "On all orders over $100, delivered in 4-7 business days.",
   },
   {
     icon: RotateCcw,

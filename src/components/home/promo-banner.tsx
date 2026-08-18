@@ -16,10 +16,7 @@ export function PromoBanner() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
         <div className="relative z-10 max-w-lg px-8 sm:px-14">
-          <p className="text-xs font-semibold tracking-[0.2em] text-white/75 uppercase">
-            Limited Run
-          </p>
-          <h2 className="mt-4 font-heading text-3xl leading-tight font-semibold text-balance text-white sm:text-4xl">
+          <h2 className="font-heading text-3xl leading-tight font-semibold text-balance text-white sm:text-4xl">
             Take 15% off your first order
           </h2>
           <p className="mt-3 text-sm text-white/80 sm:text-base">
