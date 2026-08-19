@@ -638,79 +638,6 @@ function buildVariants(
   return variants;
 }
 
-export const products: Product[] = seeds.map((seed, index) => {
-  const rng = seededRandom(`product-${index}-${seed.name}`);
-  const slug = slugify(`${seed.name}`);
-  const id = `prod-${String(index + 1).padStart(3, "0")}`;
-  const sku = `NEB-${slugify(seed.brand).slice(0, 3).toUpperCase()}-${String(index + 1).padStart(3, "0")}`;
-  const pool = IMAGE_POOL[seed.imagePoolKey] ?? IMAGE_POOL.apparel;
-  const chosenIds = seed.imageIds && seed.imageIds.length > 0 ? seed.imageIds : pickMany(rng, pool, seed.imageCount);
-  const images = chosenIds.map((imgId, i) => ({
-    url: unsplash(imgId, 1200, 1500),
-    alt: `${seed.name} — view ${i + 1}`,
-  }));
-  const variants = buildVariants(rng, sku, seed.colors, seed.sizes);
-  const stock = variants.reduce((sum, v) => sum + v.stock, 0);
-  const rating = Math.round((3.6 + rng() * 1.4) * 10) / 10;
-  const reviewCount = randInt(rng, 6, 214);
-  const createdDaysAgo = seed.isNew ? randInt(rng, 1, 20) : randInt(rng, 25, 340);
-
-  const category = getCategoryById(seed.categoryId);
-
-  return {
-    id,
-    slug,
-    name: seed.name,
-    brand: seed.brand,
-    categoryId: seed.categoryId,
-    description: seed.description,
-    shortDescription: seed.shortDescription,
-    price: seed.price,
-    compareAtPrice: seed.compareAtPrice,
-    currency: "USD",
-    images: images.length ? images : [{ url: unsplash(pool[0]), alt: seed.name }],
-    colors: seed.colors,
-    sizes: seed.sizes,
-    variants,
-    rating: Math.min(5, rating),
-    reviewCount,
-    stock,
-    sku,
-    tags: [...seed.tags, category?.slug ?? ""].filter(Boolean),
-    isNew: !!seed.isNew,
-    isBestSeller: !!seed.isBestSeller,
-    isFeatured: !!seed.isFeatured,
-    status: "active",
-    material: seed.material,
-    care: seed.care,
-    shippingNote: "Free standard shipping on orders over $100. Ships in 1-2 business days.",
-    createdAt: daysAgo(createdDaysAgo),
-    updatedAt: daysAgo(Math.max(0, createdDaysAgo - randInt(rng, 0, 5))),
-  };
-});
-
-export function getProductBySlug(slug: string) {
-  return products.find((p) => p.slug === slug);
-}
-
-export function getProductById(id: string) {
-  return products.find((p) => p.id === id);
-}
-
-export function getProductsByCategory(categoryId: string) {
-  return products.filter((p) => p.categoryId === categoryId);
-}
-
-export function getRelatedProducts(product: Product, count = 4) {
-  return products
-    .filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
-    .slice(0, count);
-}
-
-export const newArrivals = products.filter((p) => p.isNew);
-export const bestSellers = products.filter((p) => p.isBestSeller);
-export const featuredProducts = products.filter((p) => p.isFeatured);
-
 export const trendingProducts: Product[] = [
   {
     id: "nebula-speaker-01",
@@ -772,7 +699,7 @@ export const trendingProducts: Product[] = [
     reviewCount: 312,
     stock: 65,
     sku: "NEB-WTC-02",
-    tags: ["smartwatch", "wearables", "tech"],
+    tags: ["smartwatch", "wearables", "tech", "watch"],
     isNew: false,
     isBestSeller: true,
     isFeatured: true,
@@ -919,3 +846,90 @@ export const trendingProducts: Product[] = [
     updatedAt: new Date().toISOString(),
   },
 ];
+
+const baseProducts: Product[] = seeds.map((seed, index) => {
+  const rng = seededRandom(`product-${index}-${seed.name}`);
+  const slug = slugify(`${seed.name}`);
+  const id = `prod-${String(index + 1).padStart(3, "0")}`;
+  const sku = `NEB-${slugify(seed.brand).slice(0, 3).toUpperCase()}-${String(index + 1).padStart(3, "0")}`;
+  const pool = IMAGE_POOL[seed.imagePoolKey] ?? IMAGE_POOL.apparel;
+  const chosenIds = seed.imageIds && seed.imageIds.length > 0 ? seed.imageIds : pickMany(rng, pool, seed.imageCount);
+  const images = chosenIds.map((imgId, i) => ({
+    url: unsplash(imgId, 1200, 1500),
+    alt: `${seed.name} — view ${i + 1}`,
+  }));
+  const variants = buildVariants(rng, sku, seed.colors, seed.sizes);
+  const stock = variants.reduce((sum, v) => sum + v.stock, 0);
+  const rating = Math.round((3.6 + rng() * 1.4) * 10) / 10;
+  const reviewCount = randInt(rng, 6, 214);
+  const createdDaysAgo = seed.isNew ? randInt(rng, 1, 20) : randInt(rng, 25, 340);
+
+  const category = getCategoryById(seed.categoryId);
+
+  return {
+    id,
+    slug,
+    name: seed.name,
+    brand: seed.brand,
+    categoryId: seed.categoryId,
+    description: seed.description,
+    shortDescription: seed.shortDescription,
+    price: seed.price,
+    compareAtPrice: seed.compareAtPrice,
+    currency: "USD",
+    images: images.length ? images : [{ url: unsplash(pool[0]), alt: seed.name }],
+    colors: seed.colors,
+    sizes: seed.sizes,
+    variants,
+    rating: Math.min(5, rating),
+    reviewCount,
+    stock,
+    sku,
+    tags: [...seed.tags, category?.slug ?? ""].filter(Boolean),
+    isNew: !!seed.isNew,
+    isBestSeller: !!seed.isBestSeller,
+    isFeatured: !!seed.isFeatured,
+    status: "active",
+    material: seed.material,
+    care: seed.care,
+    shippingNote: "Free standard shipping on orders over $100. Ships in 1-2 business days.",
+    createdAt: daysAgo(createdDaysAgo),
+    updatedAt: daysAgo(Math.max(0, createdDaysAgo - randInt(rng, 0, 5))),
+  };
+});
+
+export const products: Product[] = [
+  ...baseProducts,
+  ...trendingProducts.filter((t) => !baseProducts.some((b) => b.slug === t.slug || b.id === t.id)),
+];
+
+export function getProductBySlug(slug: string) {
+  const exact = products.find((p) => p.slug === slug);
+  if (exact) return exact;
+
+  // Fallback slug aliases
+  const normalized = slug.toLowerCase().replace(/[-_]/g, "");
+  return products.find(
+    (p) =>
+      p.slug.toLowerCase().replace(/[-_]/g, "") === normalized ||
+      p.name.toLowerCase().replace(/[^a-z0-9]/g, "") === normalized
+  );
+}
+
+export function getProductById(id: string) {
+  return products.find((p) => p.id === id);
+}
+
+export function getProductsByCategory(categoryId: string) {
+  return products.filter((p) => p.categoryId === categoryId);
+}
+
+export function getRelatedProducts(product: Product, count = 4) {
+  return products
+    .filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
+    .slice(0, count);
+}
+
+export const newArrivals = products.filter((p) => p.isNew);
+export const bestSellers = products.filter((p) => p.isBestSeller);
+export const featuredProducts = products.filter((p) => p.isFeatured);
