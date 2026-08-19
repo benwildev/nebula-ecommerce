@@ -13,7 +13,7 @@ import {
   getTopProducts,
 } from "@/lib/data/admin-metrics";
 import { orders } from "@/lib/data/orders";
-import { getCategoryById } from "@/lib/data/categories";
+import { getCategoryById, getCategoryName } from "@/lib/data/categories";
 import { formatDate, formatPrice } from "@/lib/format";
 
 export default function AdminOverviewPage() {
@@ -24,7 +24,7 @@ export default function AdminOverviewPage() {
   const recentOrders = orders.slice(0, 6);
 
   const categoryData = Array.from(categorySales.entries())
-    .map(([categoryId, value]) => ({ name: getCategoryById(categoryId)?.name ?? categoryId, value }))
+    .map(([categoryId, value]) => ({ name: getCategoryName(categoryId), value }))
     .sort((a, b) => b.value - a.value)
     .slice(0, 6);
 

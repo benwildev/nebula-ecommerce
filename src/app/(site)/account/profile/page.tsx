@@ -35,9 +35,19 @@ const passwordSchema = z
 type PasswordValues = z.infer<typeof passwordSchema>;
 
 export default function ProfilePage() {
-  const profile = useProfileStore((s) => ({ name: s.name, email: s.email, phone: s.phone }));
+  const profileName = useProfileStore((s) => s.name);
+  const profileEmail = useProfileStore((s) => s.email);
+  const profilePhone = useProfileStore((s) => s.phone);
   const updateProfile = useProfileStore((s) => s.updateProfile);
   const user = useAuthStore((s) => s.user);
+
+  const initialValues: ProfileValues = {
+    name: user?.name || profileName || "Demo Customer",
+    email: user?.email || profileEmail || "customer@example.com",
+    phone: profilePhone || "+1 (555) 000-0000",
+  };
+
+  const avatarLetter = (user?.name || profileName || "U").charAt(0).toUpperCase();
 
   return (
     <div className="max-w-xl space-y-10">
@@ -48,7 +58,7 @@ export default function ProfilePage() {
 
       <div className="flex items-center gap-4">
         <div className="flex size-16 items-center justify-center rounded-full bg-secondary font-heading text-xl font-semibold text-foreground">
-          {(user?.name ?? profile.name).charAt(0)}
+          {avatarLetter}
         </div>
         <div>
           <Button variant="outline" size="sm" onClick={() => toast.info("Avatar upload isn't wired up in this demo")}>
@@ -58,7 +68,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <ProfileForm defaultValues={profile} onSave={updateProfile} />
+      <ProfileForm defaultValues={initialValues} onSave={updateProfile} />
 
       <Separator />
 
@@ -96,7 +106,10 @@ function ProfileForm({
     register,
     handleSubmit,
     formState: { errors, isDirty },
-  } = useForm<ProfileValues>({ resolver: zodResolver(profileSchema), defaultValues });
+  } = useForm<ProfileValues>({
+    resolver: zodResolver(profileSchema),
+    values: defaultValues,
+  });
 
   function onSubmit(values: ProfileValues) {
     setSubmitting(true);

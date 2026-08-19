@@ -12,7 +12,7 @@ export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <Link href="/admin" className="flex items-center gap-2 px-5 py-5">
-        <span className="font-heading text-lg font-bold tracking-[0.14em] uppercase">Arkive</span>
+        <span className="font-heading text-lg font-extrabold tracking-[0.1em] text-[#0B1A30] uppercase">NEBULA</span>
         <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
           Admin
         </span>

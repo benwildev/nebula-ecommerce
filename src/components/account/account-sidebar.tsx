@@ -22,32 +22,34 @@ export function AccountSidebar() {
 
   return (
     <>
-      <nav className="scroll-fade-x-6 -mx-4 flex gap-1 overflow-x-auto px-4 pb-2 no-scrollbar lg:hidden">
-        {ACCOUNT_NAV.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              "shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium whitespace-nowrap",
-              pathname === item.href
-                ? "border-foreground bg-foreground text-background"
-                : "border-border text-muted-foreground"
-            )}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="w-full overflow-hidden lg:hidden">
+        <nav className="flex items-center gap-2 overflow-x-auto pb-3 touch-pan-x overscroll-x-contain [-webkit-overflow-scrolling:touch] no-scrollbar">
+          {ACCOUNT_NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "shrink-0 rounded-full border px-4 py-1.5 text-xs font-bold whitespace-nowrap transition-colors",
+                pathname === item.href
+                  ? "border-[#0B1A30] bg-[#0B1A30] text-white shadow-xs"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
 
       <aside className="hidden w-56 shrink-0 lg:block">
         {user && (
           <div className="mb-6 flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-full bg-secondary font-heading text-sm font-semibold text-foreground">
-              {user.name.charAt(0)}
+              {(user.name || "U").charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
-              <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+              <p className="truncate text-sm font-medium text-foreground">{user.name || "Account"}</p>
+              <p className="truncate text-xs text-muted-foreground">{user.email || ""}</p>
             </div>
           </div>
         )}

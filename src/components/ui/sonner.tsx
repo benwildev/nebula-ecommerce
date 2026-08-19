@@ -38,7 +38,12 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast",
+          toast: "group toast group-[.toaster]:bg-white group-[.toaster]:text-slate-900 group-[.toaster]:border-slate-200 group-[.toaster]:shadow-lg group-[.toaster]:rounded-xl group-[.toaster]:p-4",
+          title: "group-[.toast]:text-slate-900 group-[.toast]:font-bold group-[.toast]:text-sm",
+          description: "group-[.toast]:text-slate-600 group-[.toast]:text-xs group-[.toast]:font-medium !text-slate-600",
+          actionButton: "group-[.toast]:bg-[#0B1A30] group-[.toast]:text-white group-[.toast]:text-xs group-[.toast]:font-semibold",
+          cancelButton: "group-[.toast]:bg-slate-100 group-[.toast]:text-slate-700 group-[.toast]:text-xs group-[.toast]:font-semibold",
+          icon: "group-[.toast]:text-[#0B1A30]",
         },
       }}
       {...props}

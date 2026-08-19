@@ -24,17 +24,17 @@ const mono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ARKIVE — Considered essentials for everyday life",
-    template: "%s — ARKIVE",
+    default: "NEBULA — Live Better. Every Day.",
+    template: "%s — NEBULA",
   },
   description:
-    "ARKIVE is a considered edit of apparel, footwear, accessories, and home goods — designed for the everyday extraordinary.",
-  metadataBase: new URL("https://arkive.example.com"),
+    "NEBULA is a modern curated destination for lifestyle, fashion, electronics, and home essentials. Live better, every day.",
+  metadataBase: new URL("https://nebula.example.com"),
   openGraph: {
-    title: "ARKIVE — Considered essentials for everyday life",
+    title: "NEBULA — Live Better. Every Day.",
     description:
-      "A considered edit of apparel, footwear, accessories, and home goods.",
-    siteName: "ARKIVE",
+      "Upgrade your lifestyle today. Find the latest trends, top brands, and exclusive deals all in one place.",
+    siteName: "NEBULA",
     type: "website",
   },
 };
@@ -50,7 +50,7 @@ export default function RootLayout({
       className={`${heading.variable} ${body.variable} ${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground" suppressHydrationWarning>
         <Providers>
           <TooltipProvider delay={150}>
             {children}

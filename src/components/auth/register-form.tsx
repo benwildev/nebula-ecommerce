@@ -38,7 +38,7 @@ export function RegisterForm() {
     setSubmitting(true);
     try {
       await registerUser(values.name, values.email);
-      toast.success("Account created", { description: "Welcome to ARKIVE." });
+      toast.success("Account created", { description: "Welcome to NEBULA." });
       router.push("/account");
     } finally {
       setSubmitting(false);
@@ -48,7 +48,7 @@ export function RegisterForm() {
   return (
     <div>
       <h1 className="font-heading text-2xl font-semibold text-foreground">Create your account</h1>
-      <p className="mt-1.5 text-sm text-muted-foreground">Join ARKIVE for faster checkout and order tracking.</p>
+      <p className="mt-1.5 text-sm text-muted-foreground">Join NEBULA for faster checkout and order tracking.</p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-7 space-y-4">
         <div className="space-y-1.5">

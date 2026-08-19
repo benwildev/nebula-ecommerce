@@ -13,6 +13,7 @@ import {
 import { Rating } from "@/components/common/rating";
 import { PriceDisplay } from "@/components/common/price-display";
 import { WishlistButton } from "@/components/product/wishlist-button";
+import { CompareButton } from "@/components/product/compare-button";
 import { ColorSelector, SizeSelector } from "@/components/product/variant-selector";
 import { QuantitySelector } from "@/components/product/quantity-selector";
 import { useVariantSelection } from "@/hooks/use-variant-selection";
@@ -117,6 +118,7 @@ function QuickViewBody({ product }: { product: Product }) {
             {!inStock ? "Out of Stock" : addState === "added" ? "Added" : "Add to Cart"}
           </button>
           <WishlistButton productId={product.id} productName={product.name} variant="solid" />
+          <CompareButton productId={product.id} productName={product.name} variant="solid" />
         </div>
 
         <Link

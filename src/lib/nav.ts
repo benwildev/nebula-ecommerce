@@ -1,8 +1,9 @@
 export const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
-  { label: "Collections", href: "/categories" },
+  { label: "Deals", href: "/shop?collection=sale" },
   { label: "New Arrivals", href: "/shop?collection=new-arrivals" },
-  { label: "Sale", href: "/shop?collection=sale" },
+  { label: "Brands", href: "/categories" },
+  { label: "Inspiration", href: "/the-field-edit" },
 ] as const;
 
 export const ACCOUNT_NAV = [

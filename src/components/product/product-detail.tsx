@@ -9,6 +9,7 @@ import { ProductGallery } from "@/components/product/product-gallery";
 import { ColorSelector, SizeSelector } from "@/components/product/variant-selector";
 import { QuantitySelector } from "@/components/product/quantity-selector";
 import { WishlistButton } from "@/components/product/wishlist-button";
+import { CompareButton } from "@/components/product/compare-button";
 import { Rating } from "@/components/common/rating";
 import { PriceDisplay } from "@/components/common/price-display";
 import { StockBadge } from "@/components/common/status-badge";
@@ -103,6 +104,7 @@ export function ProductDetail({
           <div className="mt-7 flex items-center gap-3">
             <QuantitySelector value={quantity} onChange={setQuantity} />
             <WishlistButton productId={product.id} productName={product.name} variant="solid" className="size-11" />
+            <CompareButton productId={product.id} productName={product.name} variant="solid" className="size-11" />
           </div>
 
           <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">

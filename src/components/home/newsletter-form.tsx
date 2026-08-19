@@ -20,13 +20,13 @@ export function NewsletterForm({ className }: { className?: string }) {
     setStatus("loading");
     setTimeout(() => {
       setStatus("success");
-      toast.success("You're on the list", { description: "Welcome to ARKIVE." });
+      toast.success("You're on the list", { description: "Welcome to NEBULA." });
     }, 900);
   }
 
   if (status === "success") {
     return (
-      <div className={cn("flex items-center gap-2 text-sm font-medium text-success", className)}>
+      <div className={cn("flex items-center gap-2 text-sm font-medium text-emerald-600", className)}>
         <Check className="size-4" />
         Thanks — check your inbox to confirm.
       </div>
@@ -35,7 +35,7 @@ export function NewsletterForm({ className }: { className?: string }) {
 
   return (
     <form onSubmit={handleSubmit} className={cn("w-full sm:w-auto", className)} noValidate>
-      <div className="flex w-full items-stretch gap-2 sm:w-80">
+      <div className="flex w-full flex-col sm:flex-row items-stretch gap-2 sm:w-80">
         <input
           type="email"
           value={email}
@@ -47,14 +47,14 @@ export function NewsletterForm({ className }: { className?: string }) {
           aria-label="Email address"
           aria-invalid={!!error}
           className={cn(
-            "h-11 flex-1 rounded-lg border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none",
-            error && "border-destructive"
+            "h-10 sm:h-11 flex-1 rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#0B1A30] focus:bg-white focus:outline-hidden",
+            error && "border-rose-500"
           )}
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/85 disabled:opacity-60"
+          className="flex h-10 sm:h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#0B1A30] px-4 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#132847] disabled:opacity-60"
         >
           {status === "loading" ? (
             <Loader2 className="size-4 animate-spin" />

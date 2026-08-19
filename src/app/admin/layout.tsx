@@ -5,7 +5,7 @@ import { AdminTopbar } from "@/components/admin/admin-topbar";
 export const metadata: Metadata = {
   title: {
     default: "Admin",
-    template: "%s — ARKIVE Admin",
+    template: "%s — NEBULA Admin",
   },
 };
 

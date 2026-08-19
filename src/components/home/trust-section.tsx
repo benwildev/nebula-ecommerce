@@ -1,43 +1,58 @@
-import { Leaf, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { RotateCcw, Lock, Headphones, Truck } from "lucide-react";
+import { Reveal } from "@/components/common/reveal";
 
 const items = [
   {
     icon: Truck,
     title: "Free Shipping",
-    description: "On all orders over $100, delivered in 4-7 business days.",
+    subtitle: "On orders over $50",
   },
   {
     icon: RotateCcw,
-    title: "30-Day Returns",
-    description: "Not the right fit? Return or exchange within 30 days.",
+    title: "Easy Returns",
+    subtitle: "Within 30 days",
   },
   {
-    icon: ShieldCheck,
-    title: "Secure Checkout",
-    description: "Your payment information is always encrypted.",
+    icon: Lock,
+    title: "Secure Payments",
+    subtitle: "100% protected",
   },
   {
-    icon: Leaf,
-    title: "Responsibly Made",
-    description: "Considered materials, produced in small batches.",
+    icon: Headphones,
+    title: "24/7 Support",
+    subtitle: "We're here to help",
   },
 ];
 
 export function TrustSection() {
   return (
-    <section className="container-page py-16 sm:py-20">
-      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-8">
-        {items.map((item) => (
-          <div key={item.title} className="flex flex-col items-start gap-3">
-            <div className="flex size-10 items-center justify-center rounded-full bg-secondary">
-              <item.icon className="size-[18px] text-foreground" strokeWidth={1.5} />
-            </div>
-            <div>
-              <h3 className="font-heading text-sm font-semibold text-foreground">{item.title}</h3>
-              <p className="mt-1 text-xs text-muted-foreground">{item.description}</p>
-            </div>
+    <section className="w-full bg-[#0B1A30] py-6 sm:py-8 text-white">
+      <div className="container-page">
+        <Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+            {items.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="flex items-center gap-3 rounded-xl bg-white/5 p-3 sm:bg-transparent sm:p-0 sm:px-2"
+                >
+                  <div className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white">
+                    <Icon className="size-4.5 text-white" strokeWidth={1.75} />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-xs sm:text-sm font-bold text-white leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-slate-300">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        ))}
+        </Reveal>
       </div>
     </section>
   );

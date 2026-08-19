@@ -9,6 +9,7 @@ import type { Product } from "@/lib/types";
 import { PriceDisplay } from "@/components/common/price-display";
 import { Rating } from "@/components/common/rating";
 import { WishlistButton } from "@/components/product/wishlist-button";
+import { CompareButton } from "@/components/product/compare-button";
 import { useCartStore } from "@/store/cart-store";
 import { useUiStore } from "@/store/ui-store";
 import { cn } from "@/lib/utils";
@@ -84,7 +85,10 @@ export function ProductCard({
                 </span>
               )}
             </div>
-            <WishlistButton productId={product.id} productName={product.name} />
+            <div className="flex items-center gap-1.5">
+              <CompareButton productId={product.id} productName={product.name} />
+              <WishlistButton productId={product.id} productName={product.name} />
+            </div>
           </div>
 
           <button

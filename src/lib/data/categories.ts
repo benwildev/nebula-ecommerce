@@ -1,72 +1,98 @@
 import type { Category } from "@/lib/types";
-import { unsplash } from "./images";
+import { NEBULA_ASSETS, unsplash } from "./images";
 
 export const categories: Category[] = [
   {
-    id: "cat-apparel",
-    slug: "apparel",
-    name: "Apparel",
-    description: "Considered layers, tailored to move with you.",
-    image: unsplash("1441984904996-e0b6ba687e04", 1200, 1400),
-    productCount: 6,
+    id: "cat-fashion",
+    slug: "fashion",
+    name: "Fashion",
+    description: "Curated apparel, luxury bags, and elevated style essentials.",
+    image: NEBULA_ASSETS.categories.fashion,
+    productCount: 142,
   },
   {
-    id: "cat-footwear",
-    slug: "footwear",
-    name: "Footwear",
-    description: "Everyday shoes built on quiet craftsmanship.",
-    image: unsplash("1595950653106-6c9ebd614d3a", 1200, 1400),
-    productCount: 5,
+    id: "cat-beauty",
+    slug: "beauty",
+    name: "Beauty",
+    description: "Skincare essentials, clean cosmetics, and beauty rituals.",
+    image: NEBULA_ASSETS.categories.beauty,
+    productCount: 86,
   },
   {
-    id: "cat-bags",
-    slug: "bags-accessories",
-    name: "Bags & Accessories",
-    description: "Structured carry for the daily commute.",
-    image: unsplash("1553062407-98eeb64c6a62", 1200, 1400),
-    productCount: 4,
-  },
-  {
-    id: "cat-watches",
-    slug: "watches",
-    name: "Watches",
-    description: "Timepieces designed to outlast the trend cycle.",
-    image: unsplash("1524805444758-089113d48a6d", 1200, 1400),
-    productCount: 3,
-  },
-  {
-    id: "cat-eyewear",
-    slug: "eyewear",
-    name: "Eyewear",
-    description: "Optical and sun frames, hand-finished acetate.",
-    image: unsplash("1511499767150-a48a237f0083", 1200, 1400),
-    productCount: 3,
-  },
-  {
-    id: "cat-tech",
-    slug: "audio-tech",
-    name: "Audio & Tech",
-    description: "Objects for focus — sound, light, and charge.",
-    image: unsplash("1505740420928-5e560c06d30e", 1200, 1400),
-    productCount: 4,
-  },
-  {
-    id: "cat-fragrance",
-    slug: "fragrance",
-    name: "Fragrance",
-    description: "Small-batch scent, formulated in-house.",
-    image: unsplash("1594633312681-425c7b97ccd1", 1200, 1400),
-    productCount: 3,
+    id: "cat-electronics",
+    slug: "electronics",
+    name: "Electronics",
+    description: "Premium audio, wireless gear, and high-fidelity devices.",
+    image: NEBULA_ASSETS.categories.electronics,
+    productCount: 94,
   },
   {
     id: "cat-home",
     slug: "home-living",
     name: "Home & Living",
-    description: "Objects for a slower, more considered home.",
-    image: unsplash("1523293182086-7651a899d37f", 1200, 1400),
-    productCount: 4,
+    description: "Designer furniture, statement lighting, and serene decor.",
+    image: NEBULA_ASSETS.categories.home,
+    productCount: 118,
+  },
+  {
+    id: "cat-sports",
+    slug: "sports",
+    name: "Sports",
+    description: "High-performance footwear, activewear, and fitness essentials.",
+    image: NEBULA_ASSETS.categories.sports,
+    productCount: 65,
+  },
+  {
+    id: "cat-toys",
+    slug: "toys-games",
+    name: "Toys & Games",
+    description: "Premium collectibles, plush companions, and creative play.",
+    image: NEBULA_ASSETS.categories.toys,
+    productCount: 42,
+  },
+  {
+    id: "cat-automotive",
+    slug: "automotive",
+    name: "Automotive",
+    description: "Performance parts, forged alloy accessories, and car care.",
+    image: NEBULA_ASSETS.categories.automotive,
+    productCount: 38,
+  },
+  {
+    id: "cat-books",
+    slug: "books",
+    name: "Books",
+    description: "Art monographs, design compendiums, and bestselling reads.",
+    image: NEBULA_ASSETS.categories.books,
+    productCount: 57,
   },
 ];
+
+export const CATEGORY_NAMES: Record<string, string> = {
+  "cat-fashion": "Fashion",
+  "cat-apparel": "Apparel & Fashion",
+  "cat-footwear": "Footwear",
+  "cat-bags": "Bags & Leather",
+  "cat-watches": "Watches & Jewelry",
+  "cat-eyewear": "Eyewear",
+  "cat-tech": "Tech & Audio",
+  "cat-electronics": "Electronics",
+  "cat-fragrance": "Fragrance & Grooming",
+  "cat-beauty": "Beauty",
+  "cat-home": "Home & Living",
+  "cat-sports": "Sports",
+  "cat-toys": "Toys & Games",
+  "cat-automotive": "Automotive",
+  "cat-books": "Books",
+};
+
+export function getCategoryName(id: string): string {
+  return (
+    CATEGORY_NAMES[id] ??
+    categories.find((c) => c.id === id)?.name ??
+    id.replace(/^cat-/, "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
 
 export function getCategoryBySlug(slug: string) {
   return categories.find((c) => c.slug === slug);

@@ -26,13 +26,19 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
           Sign in to view your orders, wishlist, addresses, and account settings.
         </p>
-        <div className="mt-6 flex gap-3">
-          <Button render={<Link href={`/login?redirect=${encodeURIComponent(pathname)}`} />}>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href={`/login?redirect=${encodeURIComponent(pathname)}`}
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#0B1A30] px-6 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#122b50]"
+          >
             Sign In
-          </Button>
-          <Button variant="outline" render={<Link href="/register" />}>
+          </Link>
+          <Link
+            href="/register"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-6 text-xs font-bold text-slate-700 shadow-xs transition-colors hover:bg-slate-50"
+          >
             Create Account
-          </Button>
+          </Link>
         </div>
       </div>
     );
